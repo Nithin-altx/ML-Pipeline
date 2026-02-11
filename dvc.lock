@@ -9,11 +9,11 @@ stages:
       size: 3574
     params:
       params.yaml:
-        data_ingestion.test_size: 0.2
+        data_ingestion.test_size: 0.3
     outs:
     - path: data/raw
       hash: md5
-      md5: 6db56591b124b8acd143d50d6787d744.dir
+      md5: 025d82feba53c296409407332b4ca01d.dir
       size: 484838
       nfiles: 2
   data_preprocessing:
@@ -21,7 +21,7 @@ stages:
     deps:
     - path: data/raw
       hash: md5
-      md5: 6db56591b124b8acd143d50d6787d744.dir
+      md5: 025d82feba53c296409407332b4ca01d.dir
       size: 484838
       nfiles: 2
     - path: src/data_preprocessing.py
@@ -31,16 +31,16 @@ stages:
     outs:
     - path: data/interim
       hash: md5
-      md5: 6f6111a511a605eca90dfb20c71698d6.dir
-      size: 260065
+      md5: 8fe0b2c97ac8d2d8bdfec499bc4a2e85.dir
+      size: 262505
       nfiles: 2
   feature_engineering:
     cmd: python src/feature_engineering.py
     deps:
     - path: data/interim
       hash: md5
-      md5: 6f6111a511a605eca90dfb20c71698d6.dir
-      size: 260065
+      md5: 8fe0b2c97ac8d2d8bdfec499bc4a2e85.dir
+      size: 262505
       nfiles: 2
     - path: src/feature_engineering.py
       hash: md5
@@ -52,16 +52,16 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 75e218e1ef3eca0fbee7bf147502a2e7.dir
-      size: 1179996
+      md5: 85d321dc446823db63e7907f87ac544e.dir
+      size: 1187708
       nfiles: 2
   model_building:
     cmd: python src/model_building.py
     deps:
     - path: data/processed
       hash: md5
-      md5: 75e218e1ef3eca0fbee7bf147502a2e7.dir
-      size: 1179996
+      md5: 85d321dc446823db63e7907f87ac544e.dir
+      size: 1187708
       nfiles: 2
     - path: src/model_building.py
       hash: md5
@@ -74,21 +74,21 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 0fc4fed41213a64a26347d13019b07b5
-      size: 998455
+      md5: c01683aa0cbbabe8028720c0094f469e
+      size: 886775
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
     - path: models/model.pkl
       hash: md5
-      md5: 0fc4fed41213a64a26347d13019b07b5
-      size: 998455
+      md5: c01683aa0cbbabe8028720c0094f469e
+      size: 886775
     - path: src/model_evaluation.py
       hash: md5
-      md5: 93b425bacd1fd2ebf3bef4b3c31fbce6
-      size: 3627
+      md5: 63147dd94588ef3b45a6858aef1b2fa1
+      size: 4594
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: eac6afc8901064a391e7366797af3727
+      md5: cb022d5a28b8ab74e9fa1b662e0651b1
       size: 145
